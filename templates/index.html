@@ -1,0 +1,332 @@
+
+{% extends "base.html" %}
+
+{% block title %}Creator CMS | Your Creative Workspace{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+
+<div class="landing">
+
+    <!-- NAVBAR -->
+    <nav class="landing-nav">
+        <a class="landing-brand" href="{{ url_for('index') }}">
+            <span class="brand-icon">✦</span>
+            Creator<span>CMS</span>
+        </a>
+
+        <div class="landing-links">
+            <a href="#features">Features</a>
+            <a href="#workflow">How it works</a>
+            <a href="{{ url_for('login') }}">Sign in</a>
+            <a class="btn nav-btn" href="{{ url_for('register') }}">
+                Get Started <span>↗</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-copy">
+
+            <div class="hero-tag">
+                <span class="status-dot"></span>
+                YOUR ALL-IN-ONE CREATOR WORKSPACE
+            </div>
+
+            <h1>
+                Create more.<br>
+                Organize better.<br>
+                <span>Grow beautifully.</span>
+            </h1>
+
+            <p class="hero-description">
+                Bring your website content, media files, and YouTube videos
+                together in one simple and powerful workspace.
+                Less chaos. More creativity.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn hero-btn" href="{{ url_for('register') }}">
+                    Create Your Workspace <span>→</span>
+                </a>
+
+                <a class="hero-secondary" href="#features">
+                    Explore Features <span>↓</span>
+                </a>
+            </div>
+
+            <div class="hero-proof">
+                <span>✦</span>
+                Plan. Create. Organize. Publish.
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD PREVIEW -->
+        <div class="hero-visual">
+
+            <div class="glow glow-one"></div>
+            <div class="glow glow-two"></div>
+
+            <div class="dashboard-mock">
+
+                <div class="mock-top">
+                    <div class="window-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="mock-title">CREATOR CMS</div>
+                    <div class="mock-menu">•••</div>
+                </div>
+
+                <div class="mock-body">
+
+                    <aside class="mock-sidebar">
+                        <div class="mock-logo">✦</div>
+                        <span class="active">▦</span>
+                        <span>▤</span>
+                        <span>▧</span>
+                        <span>▶</span>
+                        <span>⚙</span>
+                    </aside>
+
+                    <div class="mock-content">
+
+                        <small class="mock-label">WORKSPACE OVERVIEW</small>
+
+                        <h3>Your workspace</h3>
+                        <p>Welcome back, creator 👋</p>
+
+                        <div class="mock-stats">
+
+                            <div class="mock-stat">
+                                <small>Total Content</small>
+                                <b>12</b>
+                                <em>↗ 3 this week</em>
+                            </div>
+
+                            <div class="mock-stat">
+                                <small>Published</small>
+                                <b>08</b>
+                                <em class="green">● Live pages</em>
+                            </div>
+
+                        </div>
+
+                        <div class="mock-section-heading">
+                            <h4>Recent content</h4>
+                            <span>View all →</span>
+                        </div>
+
+                        <div class="mock-row">
+                            <span class="row-icon">▤</span>
+                            <b>Getting started</b>
+                            <em>Published</em>
+                        </div>
+
+                        <div class="mock-row">
+                            <span class="row-icon">✎</span>
+                            <b>Behind the scenes</b>
+                            <em class="draft">Draft</em>
+                        </div>
+
+                        <div class="mock-row">
+                            <span class="row-icon">▶</span>
+                            <b>Latest video</b>
+                            <em class="video-status">Video</em>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLOATING CARDS -->
+            <div class="float-chip chip-top">
+                <span class="chip-icon">✦</span>
+                <div>
+                    <b>Content organized</b>
+                    <small>Your workspace, in sync</small>
+                </div>
+            </div>
+
+            <div class="float-chip chip-bottom">
+                <span class="chip-icon success">✓</span>
+                <div>
+                    <b>Ready to publish</b>
+                    <small>Your next idea starts here</small>
+                </div>
+            </div>
+
+            <div class="sparkle sparkle-one">✳</div>
+            <div class="sparkle sparkle-two">✦</div>
+
+        </div>
+
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+        <span>MADE FOR YOUR CREATIVE FLOW</span>
+        <div>✎ Content Editor</div>
+        <div>▧ Media Library</div>
+        <div>▶ YouTube Overview</div>
+        <div>▦ Smart Dashboard</div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+            <div class="section-tag">POWERFUL FEATURES</div>
+
+            <h2>
+                Everything in its<br>
+                <span>right place.</span>
+            </h2>
+
+            <p>
+                Your content workflow deserves a better home.
+                Manage everything without switching between multiple tools.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon purple">✎</div>
+                <div class="feature-number">01</div>
+                <h3>Website Content</h3>
+                <p>
+                    Create, edit, preview, and manage your website pages.
+                    Keep your drafts and published content organized.
+                </p>
+                <a href="{{ url_for('login') }}">Explore workspace →</a>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon orange">▧</div>
+                <div class="feature-number">02</div>
+                <h3>Media Library</h3>
+                <p>
+                    Upload and organize images, thumbnails, and documents
+                    in one easy-to-access media library.
+                </p>
+                <a href="{{ url_for('login') }}">Explore workspace →</a>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon red">▶</div>
+                <div class="feature-number">03</div>
+                <h3>YouTube Overview</h3>
+                <p>
+                    Connect your YouTube channel and view your latest
+                    uploads alongside your website content workflow.
+                </p>
+                <a href="{{ url_for('login') }}">Explore workspace →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- WORKFLOW -->
+    <section class="workflow-section" id="workflow">
+
+        <div class="workflow-copy">
+
+            <div class="section-tag">A SIMPLE WORKFLOW</div>
+
+            <h2>
+                From first idea<br>
+                to <span>published.</span>
+            </h2>
+
+            <p>
+                A simple process to keep your creative work moving.
+                Focus on creating great content while Creator CMS
+                keeps everything organized.
+            </p>
+
+            <a class="workflow-link" href="{{ url_for('register') }}">
+                Start creating today →
+            </a>
+
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div>
+                    <h3>Create</h3>
+                    <p>Start a new website page or content draft.</p>
+                </div>
+                <span class="step-symbol">✎</span>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div>
+                    <h3>Organize</h3>
+                    <p>Manage your content, videos, and media files.</p>
+                </div>
+                <span class="step-symbol">▧</span>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div>
+                    <h3>Publish</h3>
+                    <p>Preview your work and update its publishing status.</p>
+                </div>
+                <span class="step-symbol">↗</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="final-cta">
+
+        <div class="cta-glow"></div>
+
+        <div class="section-tag">YOUR NEXT IDEA STARTS HERE</div>
+
+        <h2>
+            Make space for<br>
+            <span>better creativity.</span>
+        </h2>
+
+        <p>
+            Bring your content together. Build your workspace
+            and make your creative process simpler.
+        </p>
+
+        <a class="btn cta-btn" href="{{ url_for('register') }}">
+            Build Your Workspace <span>→</span>
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+
+        <a class="landing-brand" href="{{ url_for('index') }}">
+            <span class="brand-icon">✦</span>
+            Creator<span>CMS</span>
+        </a>
+
+        <p>© 2026 Creator CMS. Built for creators.</p>
+
+        <a href="{{ url_for('login') }}">Sign in →</a>
+
+    </footer>
+
+</div>
+
+{% endblock %}

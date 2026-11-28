@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Preview · Creator CMS{% endblock %}{% block content %}
+<header class="top"><div><p class="eyebrow">CONTENT PREVIEW</p><h1>{{ item.title }}</h1><p class="muted">{{ item.status }} · {{ item.updated_at.strftime('%d %b %Y') }}</p></div><a class="btn secondary" href="{{ url_for('content_edit',item_id=item.id) }}">Edit</a></header><article class="panel preview-body">{{ item.body }}</article>{% endblock %}

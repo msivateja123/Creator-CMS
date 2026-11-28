@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Creator CMS{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Landing Page CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/landing.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% if current_user.is_authenticated %}
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-icon">✦</span>
+            Creator CMS
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('content_list') }}">
+                <span>▤</span> Website Content
+            </a>
+
+            <a href="{{ url_for('media_library') }}">
+                <span>▧</span> Media Library
+            </a>
+
+            <a href="{{ url_for('youtube') }}">
+                <span>▶</span> YouTube Studio
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">
+                {{ current_user.username[0]|upper }}
+            </div>
+
+            <div class="user-info">
+                <strong>{{ current_user.username }}</strong>
+                <small>Creator Account</small>
+            </div>
+
+            <a class="logout-link" href="{{ url_for('logout') }}">
+                ↗
+            </a>
+        </div>
+
+    </aside>
+
+    {% endif %}
+
+
+    <!-- Main Content -->
+    <main class="{% if current_user.is_authenticated %}main{% else %}auth-main{% endif %}">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- Page Content -->
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- JavaScript -->
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
